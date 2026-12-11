@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: url('mainbackgroundgame.jpg') no-repeat center center fixed; 
+            background-size: cover; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 400px;
+            position: relative;
+        }
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        p {
+            font-size: 16px;
+            margin: 10px 0 20px;
+            color: #555;
+        }
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px;
+            background: linear-gradient(45deg, #4CAF50, #66BB6A);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            font-weight: bold;
+        }
+        .language-toggle:hover {
+            background: linear-gradient(45deg, #66BB6A, #4CAF50);
+            transform: scale(1.05);
+        }
+        .game-list {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+        .game-card {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            width: 100%; 
+            max-width: 200px; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .game-card button {
+            padding: 10px 15px;
+            background: linear-gradient(45deg, #4CAF50, #66BB6A);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .game-card button:hover {
+            background: linear-gradient(45deg, #66BB6A, #4CAF50);
+            transform: scale(1.05);
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .logout-button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .logout-button:hover {
+            background: #d32f2f;
+            transform: scale(1.05);
+        }
+        @media (max-width: 600px) {
+            .container {
+                width: 90%; 
+                padding: 20px; 
+            }
+            .game-card {
+                max-width: 150px; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="language-toggle" onclick="toggleLanguage()">🇮🇩 / 🇺🇸</button>
+        <h1 id="gameTitle">Welcome to the Game Page!</h1>
+        <p id="welcomeMessage">You are now logged in and ready to play.</p>
+        <button class="logout-button" onclick="logout()">Logout</button>
+    </div>
+    <div class="game-list">
+        <h2 id="gamesHeader">Games You Can Play:</h2>
+        <div class="game-card">
+            <button class="game-button" aria-label="Start Puzzle Game" onclick="startGame('Puzzle Game')">Puzzle</button>
+        </div>
+        <div class="game-card">
+            <button class="game-button" aria-label="Start Growtopia Game" onclick="startGame('Growtopia Question Game')">Growtopia</button>
+        </div>
+        <div class="game-card">
+            <button class="game-button" aria-label="Start Flappy Bird Game" onclick="startGame('Flappy Bird Game')">Flappy Bird</button>
+        </div>
+        <div class="game-card">
+            <button class="game-button" aria-label="Start Farming Game" onclick="startGame('Farming Game')">Farming</button>
+        </div>
+        <div class="game-card">
+            <button class="game-button" aria-label="Start Adventure Question Game" onclick="startGame('Adventure Question Game')">Adventure</button>
+        </div>
+        <div class="game-card">
+            <button class="game-button" aria-label="Start Racing Game" onclick="startGame('Racing Game')">Racing</button>
+        </div>
+    </div>
+
+    <script>
+        const games = {
+            "Growtopia Question Game": {
+                image: "https://example.com/growtopia_image.jpg",
+                description: {
+                    en: "Test your knowledge in the Growtopia universe!",
+                    id: "Uji pengetahuan Anda di alam semesta Growtopia!"
+                }
+            },
+            "Flappy Bird Game": {
+                image: "https://example.com/flappy_bird_image.jpg",
+                description: {
+                    en: "Try to navigate the flappy bird through the pipes!",
+                    id: "Cobalah untuk menavigasi burung yang flappy melalui pipa!"
+                }
+            },
+            "Farming Game": {
+                image: "https://example.com/farming_game_image.jpg",
+                description: {
+                    en: "Grow crops and raise animals in this fun farming game!",
+                    id: "Tanam tanaman dan pelihara hewan dalam permainan bertani yang menyenangkan ini!"
+                }
+            },
+            "Adventure Question Game": {
+                image: "https://example.com/adventure_game_image.jpg",
+                description: {
+                    en: "Embark on an adventure and answer challenging questions!",
+                    id: "Mulailah petualangan dan jawab pertanyaan yang menantang!"
+                }
+            },
+            "Puzzle Game": {
+                image: "https://example.com/puzzle_game_image.jpg",
+                description: {
+                    en: "Solve puzzles to advance through levels!",
+                    id: "Selesaikan teka-teki untuk maju ke level berikutnya!"
+                }
+            },
+            "Racing Game": {
+                image: "https://example.com/racing_game_image.jpg",
+                description: {
+                    en: "Race against friends in this thrilling racing game!",
+                    id: "Berlomba melawan teman-teman dalam permainan balap yang mendebarkan ini!"
+                }
+            }
+        };
+
+        let currentLanguage = 'en'; // Default language
+
+        function startGame(gameName) {
+            if (gameName === 'Flappy Bird Game') {
+                window.location.href = 'flappybird.html'; // Redirect to Flappy Bird Game page
+            } else if (gameName === 'Growtopia Question Game') {
+                window.location.href = 'growtopia.html'; // Redirect to Growtopia Question Game page
+            } else if (gameName === 'Puzzle Game') {
+                window.location.href = 'puzzlegame.html'; // Redirect to Puzzle Game page
+            } else {
+                const gameDetails = games[gameName];
+                document.getElementById("gameTitle").innerText = "Now Playing: " + gameName;
+                document.getElementById("gameImage").src = gameDetails.image;
+                document.getElementById("gameImage").style.display = "block"; // Show the image
+                document.getElementById("gameDescription").innerText = gameDetails.description[currentLanguage];
+                alert('Starting ' + gameName + '!');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'id' : 'en';
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const welcomeMessage = currentLanguage === 'en' 
+                ? "You are now logged in and ready to play." 
+                : "Anda sekarang masuk dan siap untuk bermain.";
+                
+            const gamesHeader = currentLanguage === 'en' 
+                ? "Games You Can Play:" 
+                : "Permainan yang Bisa Anda Mainkan:";
+
+            document.getElementById("welcomeMessage").innerText = welcomeMessage;
+            document.getElementById("gamesHeader").innerText = gamesHeader;
+            const gameTitle = document.getElementById("gameTitle").innerText.replace("Now Playing: ", "");
+            if (games[gameTitle]) {
+                document.getElementById("gameDescription").innerText = games[gameTitle].description[currentLanguage];
+            }
+        }
+
+        function logout() {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
